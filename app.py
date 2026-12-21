@@ -2,8 +2,6 @@ from pathlib import Path
 from common import run, clean, one_of
 
 from decimal import Decimal, InvalidOperation
-fields = ("id", "title", "kind", "cents")
-schema = "CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, title TEXT NOT NULL, kind TEXT NOT NULL, cents INTEGER NOT NULL)"
 def create(d):
     try:
         amount = Decimal(clean(d, "amount", 20).replace(",", "."))
@@ -17,4 +15,4 @@ def present(rows):
     return {"items": [{**x, "cents": str(Decimal(x["cents"]) / 100) + " ₽"} for x in rows], "summary": f"Баланс: {Decimal(balance)/100:.2f} ₽"}
 
 if __name__ == "__main__":
-    run(schema, fields, create, present, Path(__file__).with_name("index.html"))
+    run(create, present, Path(__file__).with_name("index.html"))
