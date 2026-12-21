@@ -1,19 +1,19 @@
-# budget-ledger
+# Бюджетный журнал
 
-Local SQLite ledger for income and expenses.
+Локальное веб-приложение для учёта поступлений и расходов. Данные хранятся в SQLite, приложение выводит итоговые суммы.
 
-## Run
+## Запуск
 
 ```sh
 python3 app.py --port 8000 --db budget-ledger.sqlite
 ```
 
-## Verify
+Откройте http://127.0.0.1:8000. Нет авторизации и доступа из сети; используйте вымышленные записи.
+
+## Проверка
 
 ```sh
 python3 test_app.py
 ```
 
-Open http://127.0.0.1:8000. Use fictional records; the application has no sign-in and is for local use.
-
-AI assistance was used in preparing this repository.
+При подготовке проекта использовался ИИ.
